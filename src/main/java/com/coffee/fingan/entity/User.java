@@ -7,12 +7,14 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.domain.Auditable;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 
 @Table(name = "users")
@@ -23,17 +25,23 @@ import java.time.LocalDateTime;
 @Builder
 public class User extends BaseEntity{
     @Id
-    @GeneratedValue(strategy =  GenerationType.SEQUENCE,generator = "user_seq")
-    @SequenceGenerator(name = "user_seq",sequenceName = "user_seq", allocationSize = 1)
-    private  Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
-    @Column(length = 50)
+    @Column(nullable = false,length = 100)
     private String name;
 
-    @Column(unique = true)
+    @Column(nullable = false,unique = true)
     private String email;
 
+    @Column(length = 20)
+    private String phone;
+
+    @Column(nullable = false)
     private String password;
+
+    @Builder.Default
+    private Boolean isActive = Boolean.TRUE;
 
     @Enumerated(EnumType.STRING)
     private Role role;

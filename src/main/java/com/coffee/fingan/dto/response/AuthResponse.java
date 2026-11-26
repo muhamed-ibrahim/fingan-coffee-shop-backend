@@ -4,8 +4,10 @@ import com.coffee.fingan.entity.User;
 import com.coffee.fingan.entity.enums.Role;
 import org.springframework.boot.webmvc.autoconfigure.WebMvcProperties;
 
+import java.util.UUID;
+
 public record AuthResponse(
-        Long id,
+        UUID id,
         String name,
         String email,
         Role role
