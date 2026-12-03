@@ -7,13 +7,10 @@ import com.coffee.fingan.shared.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/auth")
 public class AuthContoller {
     private final AuthService authService;
 
@@ -29,5 +26,11 @@ public class AuthContoller {
     @PostMapping("/login")
     public ResponseEntity<Object> login(@Valid @RequestBody LoginRequest loginRequest){
         return ApiResponse.success("user login successfully.",authService.login(loginRequest), HttpStatus.OK);
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<Object> me(){
+        return ApiResponse.success("user profile retrivied successfully.",authService.getUserData(),HttpStatus.OK);
+
     }
 }
