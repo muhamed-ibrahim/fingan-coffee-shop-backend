@@ -10,7 +10,8 @@ public record UserResponse(
         String name,
         String phone,
         String email,
-        Role role
+        Role role,
+        Boolean is_active
 ){
     public UserResponse(User user){
         this(
@@ -18,7 +19,8 @@ public record UserResponse(
                 user.getName(),
                 user.getPhone(),
                 user.getEmail(),
-                user.getRole()
+                user.getRole(),
+                user.getIsActive()
         );
     }
 }

@@ -27,10 +27,6 @@ public class SecurityConfig {
         this.jwtAuthFilter = jwtAuthFilter;
     }
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
@@ -45,7 +41,9 @@ public class SecurityConfig {
                         auth ->
                                 auth.requestMatchers("/api/auth/me").authenticated().
                                      requestMatchers("/api/auth/login").permitAll().
-                                     requestMatchers("/api/auth/register").permitAll()
+                                     requestMatchers("/api/auth/register").permitAll().
+                                     requestMatchers("/api/users","/api/users/**").hasRole("ADMIN")
+
 
                 ).exceptionHandling(e -> e
                         .authenticationEntryPoint((req, res, ex) ->
