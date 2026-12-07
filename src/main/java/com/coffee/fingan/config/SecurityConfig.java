@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -42,7 +43,9 @@ public class SecurityConfig {
                                 auth.requestMatchers("/api/auth/me").authenticated().
                                      requestMatchers("/api/auth/login").permitAll().
                                      requestMatchers("/api/auth/register").permitAll().
-                                     requestMatchers("/api/users","/api/users/**").hasRole("ADMIN")
+                                     requestMatchers(HttpMethod.GET,"/api/categories").authenticated().
+                                     requestMatchers("/api/users","/api/users/**",
+                                                    "/api/categories","/api/categories/**").hasRole("ADMIN")
 
 
                 ).exceptionHandling(e -> e
