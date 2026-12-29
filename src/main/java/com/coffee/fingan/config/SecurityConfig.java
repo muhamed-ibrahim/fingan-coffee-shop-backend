@@ -45,7 +45,10 @@ public class SecurityConfig {
                                      requestMatchers("/api/auth/register").permitAll().
                                      requestMatchers(HttpMethod.GET,"/api/categories").authenticated().
                                      requestMatchers("/api/users","/api/users/**",
-                                                    "/api/categories","/api/categories/**").hasRole("ADMIN")
+                                                    "/api/categories","/api/categories/**").hasRole("ADMIN").
+                                     requestMatchers("/api/products","/api/products/**").authenticated().
+                                     requestMatchers("/uploads/**").permitAll()
+
 
 
                 ).exceptionHandling(e -> e
